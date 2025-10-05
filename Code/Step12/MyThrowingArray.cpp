@@ -1,0 +1,3 @@
+#include "MyThrowingArray.h"
+
+/*empty*/

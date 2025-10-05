@@ -1,0 +1,3 @@
+CppCompiler= clang++
+# CppCompiler= g++
+CppStandard= c++20
