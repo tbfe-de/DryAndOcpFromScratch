@@ -1,21 +1,9 @@
 # DRY and OCP From the Start
 
-Note: if you don't want to only follow what has been done by
-"side by side" reviewing the differences, but program the
-solution yourself, proceed as follows:
-
-* create is sub-directory `Solved` parallel to `Code`
-  `README.md`but with all the `ACHIEVED` sections removed
-* copy sub-directories from `Code/StepX` to `Solved/StepX`
-* Do the steps of your solution yourself there
-
-In case you get stuck you can always peek into the `Code/StepX+1`
-for the solution.
-
 ## Step0 - TODO
 
-Review the code for duplications and assess possible ways to
-avoid these – if possible and worthwhile.
+Review the code for duplications and propose possible ways to
+avoid these.
 
 ## Step1 - ACHIEVED
 
@@ -26,9 +14,9 @@ The type `float´ is used explicitly in more than one location. It
 can be assumed if one of that location is changed to a different
 type the others need to be changed too.
 
-In case of the identical implementation not much can be done 
-
-The code seems to be exactly the same, but is it act
+In case of the identical implementation not much can be done.
+Their code appears to be exactly the same, but because of
+`const`-correctness both need to return a different type.
 
 ## Step1 - TODO
 
@@ -46,7 +34,7 @@ Discuss the purpose of the "include guard" in its usual form
 Also discuss:
 
 * in the first form the macro defined should rather start and
-  end with one or two underscores
+  end with one or two underscores or better not
 * what additional considerations are necessary if the class
   `MyFloatArray20` were defined in a namespace of its own, as
   `my::FloatArray20`
@@ -69,28 +57,29 @@ file.
 Try and discuss the various alternatives where to put the return
 type qualifiers (`const` and `&` fo references).
 
-Also be sure to understand - at a level that you can explain it
-to others - why `const` may appear twice after, once directly
-after the functions argument list, and another once after the
-arrow (`->` that separates the trailing return type.
+Do you understand - at a level that you can explain it to others -
+why `const` may appear twice after the function's argument list,
+once directly after the functions argument list, and another once
+after the arrow (`->`) that separates the trailing return type?
 
-Finally: Do you have any ideas what advantage the trailing return
-type might have and from there what a best "practice guideline"
-might recommend based on KISS and POLS?
+Do you have any idea what advantage the "trailing return type
+syntax" (as introduced with C++11) could have and on that base
+how a "best "practice guideline" might look like, based on *KISS*
+and *POLS*?
 
 ## Step3 - ACHIEVED
 
 ## Step3 - TODO
 
 Move the implementation of `operator[]` into the class definition,
-ie. the header file and show how `auto` or `decltype(auto)` may be
-used as return type.
+ie. the header file and show how `auto&` or `decltype(auto)` may
+be used as return type of the non-`const` version.
 
 ## Step3 - OPTIONAL
 
 Also discuss:
 
-* whether type alias should sill be kept though it isn't used
+* whether type alias should still be kept though it isn't used
 * whether the file `MyFloatArray20` should be kept though it
   became an empty translation unit
 
@@ -102,18 +91,24 @@ defined in that class.
 
 ## Step4 - TODO
 
-Revert back to the solution with a file `MyFloatArray20.h` and
-`MyFloatArray20.cpp`. As the `auto` and `decltype(auto)`
-demonstrate the "trailing return type" syntax.
+Revert back to the solution with
 
-## Step4 - TODO
+* file `MyFloatArray20.h` holding only the prototypes of
+  `operator[]` inside the class definition and
+* their implementation outside in file `MyFloatArray.cpp` 
 
-Use `const_cast` to call forward the `const` version of
-`MyFloatArray20::operator[]` to the non-`const` version.
+Then use `const_cast` to delegate FROM the `const` version of
+`MyFloatArray20::operator[]` TO the non-`const` version.
 
 ## Step4 - OPTIONAL
 
-Discuss that solution under the aspect of both, *DRY* and *KISS*.
+Discuss what would happen if the two implementations of
+`MyFloatArray::operator[]` were moved
+
+* FROM file `MyFloatArray.cpp`
+* TO file `MyFloatArray.h`.
+
+Discuss the variations under the aspect of both, *DRY* and *KISS*.
 
 Compare forwarding from `const` to non-`const` with doing it vice
 versa, from non-`const` to `const`.
@@ -134,14 +129,12 @@ from the start. Hence these two function may moved back to the
 class definition in the header file.
 
 `MyFloatArray20i::check_bounds` will become the only function in
-`MyFloatArray20.cpp`.
-
-
-This function should do two things:
+`MyFloatArray20.cpp`. It should do two things:
 
 * At run-time check if the index is less than 20 and throw an
-  `std::out_of_range` exception if this is not the case.
-  **As `size_t` is you need not check for less than 0.**
+  `std::out_of_range` exception if this is not the case.  
+  **As `size_t` is always an unsigned type you need NOT check for
+  less than zero.**
 * At compile-time use `static_assert` to make sure the argument
   type is actually an unsigned type - just in case someone might
   make that type signed and does not add checking of less than 0.
@@ -150,7 +143,7 @@ This function should do two things:
 
 There is a run-time check for a valid index and compile time
 check for the expectation the argument to the index operator is
-an unsigned and needs not be tested against less than 0.
+an unsigned and needs not be tested against less than zero.
 
 ## Step6 - TODO
 
